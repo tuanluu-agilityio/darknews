@@ -1,0 +1,192 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Điểm Tin / Terminal</title>
+<style>
+*{box-sizing:border-box}body{background:#0a0b0b;color:#f3f4f1;--lime:#b6ff3d;--line:#292d2a;--gray:#9b9f9a;font:15px/1.5 "Segoe UI",Arial,sans-serif;margin:0}button,select,input{color:inherit;cursor:pointer;font:inherit;padding:0;border:none;background:none}button:hover,.on{color:var(--lime)}.mono,time,.lang,.tag,.tools,small{font:12px Consolas,monospace;letter-spacing:.45px}header,.bar,.logo,.tools,nav,.meta,.actions,.search{display:flex;align-items:center}header,.bar{justify-content:space-between}header,main{width:min(1240px,91%);margin:auto}header{height:84px;gap:25px;border-bottom:1px solid var(--line)}.logo{font:bold 30px Arial;letter-spacing:-1.8px;white-space:nowrap;gap:10px}.logo svg{width:36px;height:34px}nav{gap:28px;font-weight:550;color:#aaafaa}nav button{white-space:nowrap;padding:8px 0}nav button.on{box-shadow:0 2px var(--lime);color:white}#tab6:before{content:'';display:inline-block;height:7px;width:7px;background:#ff7356;border-radius:50%;margin:0 8px 2px 0}.tools{gap:16px;color:#b7bcb7}.search{padding:9px 10px;gap:8px;border:1px solid #323632;background:#141615;border-radius:5px}input{cursor:text;width:95px;outline:0;font:14px "Segoe UI",sans-serif}kbd{padding:1px 5px;background:#262927;color:#bbb;border-radius:3px}.search:focus-within{border-color:var(--lime)}svg{display:block}.status{color:var(--gray);margin:20px 0;gap:12px}.status span:first-child{color:var(--lime)}.status i{height:1px;flex:1;background:var(--line)}.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:5%;align-items:center;padding:9px 0 35px}.art{position:relative;overflow:hidden;border-radius:7px;border:1px solid #303829;aspect-ratio:1.65;background:#10150c}.art canvas{display:block;width:100%;height:100%}.hero .tag{color:var(--lime);text-transform:uppercase;font-weight:bold;letter-spacing:1.3px}.hero .tag span{color:#a7ada4;margin-left:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(37px,4.45vw,70px);font-weight:700;letter-spacing:-.055em;line-height:1.08;margin:17px 0}h1 button,.title{text-align:left}.hero p,dialog p{color:#adb3ad;font-size:17px;line-height:1.6;max-width:500px}.actions{gap:18px;margin-top:25px}.primary{background:var(--lime);color:#0b1004;padding:12px 21px;border-radius:4px;font-weight:650;display:flex;gap:20px;align-items:center}.primary:hover{background:#ddff9d;color:#121510}.save{color:#939b94;padding:7px}.save.on{color:var(--lime)}.heading{border-bottom:1px solid #484d46;padding:15px 0;gap:15px;flex-wrap:wrap}h2{font-size:26px;letter-spacing:-1px}h2 span{color:var(--lime)}.filters{display:flex;gap:3px;align-items:center}.filters button,select{color:#9ea69e;font-size:14px;padding:7px 13px;border-radius:4px}.filters .on{background:#232821;color:var(--lime)}select{background:#0a0b0b;border:1px solid var(--line);margin-left:13px;color:#e1e6dc}.row{display:grid;grid-template-columns:65px 96px 100px 1fr 165px auto;align-items:center;gap:24px;border-bottom:1px solid var(--line);padding:17px 0}.row:hover{background:#111411}.row time{font-size:14px;color:#b3b9b3}.row .tag{color:#b7bdb6;font-size:13px}.row .tag:before{content:'';display:inline-block;height:6px;width:6px;margin:0 8px 2px 0;background:var(--accent)}.picture{overflow:hidden;border-radius:4px;width:96px;height:60px}.picture svg{width:100%;height:100%;object-fit:cover}h3{font-size:18px;letter-spacing:-.25px;line-height:1.35;font-weight:600}.meta{color:#989f97;gap:10px;font-size:13px}.lang{border:1px solid #343934;color:#b0b9ae;font-size:11px;padding:1px 4px;border-radius:2px}.note{padding:25px 0;color:#939c92}dialog{background:#151715;color:inherit;border:1px solid #414a3c;padding:28px;width:min(540px,92%);border-radius:8px}dialog::backdrop{background:#030503ce}dialog .bar{margin:0 0 18px}dialog p{margin:18px 0}.warNav{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:1100px){header{flex-wrap:wrap;height:auto;padding:17px 0 10px;gap:13px}nav{order:3;width:100%;overflow:auto;scrollbar-width:none;padding-bottom:3px}.hero{gap:3%}.art{aspect-ratio:1.25}.art canvas{object-fit:cover}.row{grid-template-columns:48px 88px 90px 1fr auto;gap:15px}.row .meta{display:none}.picture{width:88px}}
+@media(max-width:750px){.logo{font-size:24px;gap:6px}.logo svg{width:28px}.tools{gap:10px}input{width:76px}kbd{display:none}nav{gap:21px;font-size:14px}.status{margin:13px 0;font-size:10px}.hero{display:flex;flex-direction:column-reverse;gap:20px;align-items:stretch;padding:2px 0 14px}.art{aspect-ratio:2}.hero p{font-size:15px}.hero .tag{font-size:11px}h1{font-size:38px;margin:10px 0 12px}.actions{margin-top:15px}.primary{padding:10px 15px}.heading{gap:8px}h2{font-size:23px}.filters button,select{padding:6px 8px;font-size:13px}.filters{width:100%}select{margin-left:auto;max-width:108px}.row{grid-template-columns:74px 1fr auto;gap:6px 10px;padding:15px 0}.row .picture{grid-area:1/1/3/2;width:74px;height:61px}.row time{grid-area:1/2;font-size:11px}.row .tag{grid-area:1/2;margin-left:52px;font-size:11px}.row h3{grid-area:2/2;font-size:16px}.row .save{grid-area:1/3/3/4;padding:3px}.row .meta{display:flex;grid-area:3/2;font-size:11px}.hero .save{margin-left:auto}.tools .search{padding:7px}.status i{display:none}}
+</style>
+<header><button class="logo" onclick="navigate(0)"><svg viewBox="0 0 36 32" fill="#b6ff3d"><path d="M0 3H10L21 16 10 29H0L11 16Z M18 23H36V29H13Z"/></svg>Điểm Tin</button><nav id="tabs"></nav><div class="tools"><label class="search"><svg width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="7" cy="7" r="5.6"/><path d="M11 11L16 16"/></svg><input id="query" aria-label="Tìm tin" type="search" placeholder="Tìm tin…"><kbd>/</kbd></label><button id="book" onclick="navigate(5)" aria-label="Đã lưu"></button></div></header>
+<main><div class="bar status mono"><span>+ &nbsp; PROTOTYPE / TIN MẪU</span><i></i><span id="date"></span><span id="clock"></span></div><div id="view"></div></main><dialog id="reader"></dialog><script>
+const topics=['Trang chủ','Thế giới','Công nghệ','Bảo mật','AI']
+const colors=['#55e2bc','#ffb568','#64b4ff','#54e3bd','#be99ff']
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20q9-10 0-20','M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3','M12 2L3 6v5q0 7 9 11q9-4 9-11V6zM8 12l3 3 5-6','M10 3Q9 11 2 12q7 1 8 9q1-8 8-9q-7-1-8-9M19 2v6m-3-3h6','M5 3h14v18l-7-5-7 5z','M4 12h16m-6-6 6 6-6 6','M2 18l7-7 4 4 9-10m-7 0h7v7']
+function icon(i,s=18,fill=false){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="${fill?'currentColor':'none'}"><path d="${paths[i]}"/></svg>`}
+const rep=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('')
+function thumb(t){return `<svg class="thumb" viewBox="-60 -55 120 110" preserveAspectRatio="xMidYMid slice" style="color:${colors[t]};background:${['','#35241f','#112443','#08302e','#211738'][t]}"><g fill="none" stroke="currentColor">${t===4?rep(42,k=>'<ellipse rx="46" ry="19" transform="rotate('+k*4.3+') skewX('+Math.sin(k/6)*35+')" opacity=".72"/>'):t===1?rep(16,k=>'<ellipse rx="'+(45-k*2.9)+'" ry="45" transform="rotate(30)" opacity=".62"/>'):rep(18,k=>'<path opacity=".34" d="M-60 '+(k*7-55)+'h27l17 17h80"/>')+(t===3?'<path d="M0-34L-29-23V-4Q-29 21 0 35Q29 21 29-4V-23Z" fill="#0b423f" stroke-width="3"/><path d="M-13 0l9 10 17-21" stroke-width="5"/>':'<rect x="-29" y="-29" width="58" height="58" fill="#123565" stroke-width="4"/>')}</g></svg>`}
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+
+const el=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const time=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})
+const sides=['Tất cả','Ukraine','Nga','Mỹ','Châu Âu','NATO','Trung Quốc']
+const names=[/ukrain|kiev|kyiv|zelensk|укра[їи]н|зеленсь?к|乌克兰|烏克蘭/i,/(^|\s)nga\b|moskva|putin|kremlin|russia|moscow|росс|росі|путин|путін|俄罗斯|俄羅斯/i,/\bMỹ(?!\p{L})|washington|trump|nhà trắng|united states|\bU\.?S\b|white house|сша|трамп|美国|美國/iu,/châu âu|\bEU\b|brussels|berlin|paris|europe|европ|європ|欧洲|歐洲/i,/nato|нато|北约|北約/i,/trung quốc|bắc kinh|tập cận bình|china|chinese|beijing|китай|китаю|中国|中國/i]
+let mode='all'
+try{mode=localStorage.terminalMode||'all'}catch{}
+for(const button of document.querySelectorAll('[data-mode]')){
+ button.onclick=()=>{
+  mode=button.dataset.mode
+  try{localStorage.terminalMode=mode}catch{}
+  limit=20;voiceLimit=6;render()
+ }
+}
+function accepts(a){
+ return mode==='all'||(mode==='vi')===((a.lang||'VI')==='VI')
+}
+const badge=a=>'<span class="lang">'+esc(a.lang||'VI')+'</span>'
+const routes=['','the-gioi','cong-nghe','bao-mat','ai','da-luu','nga-ukraine']
+let page=0,items=[],groups=[],checks=[],saved={},limit=20,sort=0,kind=0,side=0,voiceLimit=6,busy=false
+try{saved=JSON.parse(localStorage.terminalSaved||'{}')}catch{}
+function navigate(i){
+ location.hash=routes[i]
+ route()
+}
+function route(){
+ page=Math.max(0,routes.indexOf(location.hash.slice(1)))
+ el('query').value=''
+ limit=20;side=kind=sort=0;voiceLimit=6
+ render();scrollTo(0,0)
+}
+window.onhashchange=route
+function cluster(rows){
+ const list=[]
+ for(const a of rows){
+  const words=new Set(a.title.toLowerCase().match(/[\p{L}\d]+/gu)||[])
+  const g=list.find(b=>{
+   if(b.main.lang!==a.lang||b.main.topic!==a.topic||Math.abs(b.main.published-a.published)>86400000)return false
+   if(a.title===b.main.title)return true
+   if(words.size<7||b.words.size<7)return false
+   let n=0
+   for(const w of words)if(b.words.has(w))n++
+   return 2*n/(words.size+b.words.size)>=.76
+  })
+  if(g){g.rows.push(a);g.sources.add(a.source)}
+  else list.push({main:a,rows:[a],sources:new Set([a.source]),words})
+ }
+ return list
+}
+function mark(i){
+ const active=!!saved[groups[i].main.url]
+ return `<button class="save ${active?'on':''}" aria-label="${active?'Bỏ lưu':'Lưu tin'}" onclick="toggle(${i})">${icon(5,20,active)}</button>`
+}
+function toggle(i){
+ const g=groups[i],d=el('reader')
+ if(saved[g.main.url])delete saved[g.main.url]
+ else saved[g.main.url]=g.rows
+ try{localStorage.terminalSaved=JSON.stringify(saved)}catch{alert('Trình duyệt không lưu được dữ liệu.')}
+ if(d.open)d.close()
+ render()
+}
+const sourceLink=a=>`<a target="_blank" rel="noopener noreferrer" href="${esc(a.url)}">${esc(a.source)} ↗</a>`
+function meta(i){
+ const g=groups[i],a=g.main
+ return `${badge(a)}<button onclick="read(${i})">${esc(a.source)}${g.sources.size>1?' + '+(g.sources.size-1)+' báo':''}</button><time>${time(a.published)}</time>`
+}
+function show(html){
+ const d=el('reader')
+ d.innerHTML='<div class="bar"><b>Điểm Tin</b><button onclick="el(\'reader\').close()">Đóng ×</button></div>'+html
+ d.showModal();d.scrollTop=0
+}
+function read(i){
+ const a=groups[i].main
+ show(`<div class="bar"><h2>${esc(a.title)}</h2>${mark(i)}</div><p>${esc(a.intro)}</p><div class="meta">${badge(a)} ${a.source} · ${time(a.published)}</div><p>Đây là nội dung minh họa để duyệt giao diện.</p>`)
+}
+function draw(){
+ const c=el('finger')
+ if(!c)return
+ const ctx=c.getContext('2d'),w=1200,h=730
+ let seed=420,r=()=>((seed=seed*16807%2147483647)/2147483647)
+ ctx.fillStyle='#10150f';ctx.fillRect(0,0,w,h)
+ const glow=ctx.createRadialGradient(600,370,30,600,370,500)
+ glow.addColorStop(0,'#273819');glow.addColorStop(1,'#0b0f0b')
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)
+ ctx.fillStyle='#99cd673b'
+ for(let x=0;x<w;x+=25)for(let y=0;y<h;y+=25)ctx.fillRect(x,y,2,2)
+ ctx.save();ctx.translate(603,366);ctx.rotate(.29)
+ ctx.lineCap='round'
+ for(let k=0;k<28;k++){
+  let rx=12+k*9.1,ry=rx*1.21
+  ctx.lineWidth=4.8+r()*1.6
+  ctx.strokeStyle=k%5===0?'#dcff95':'#b4fc41'
+  ctx.shadowColor='#a6ff35';ctx.shadowBlur=4
+  ctx.beginPath()
+  for(let i=0;i<570;i++){
+   let t=i/569*6.283+.22,x=rx*Math.sin(t),y=-ry*Math.cos(t)+19
+   const bend=Math.exp(-((x+60)**2+(y-62)**2)/25000)
+   x+=27*bend+7*Math.cos(.023*y)+6*Math.sin(.032*x+.016*y)
+   y+=19*Math.cos(x/75)+20*Math.sin(.019*x+.007*y)-66*bend
+   if(i===0||r()<.003||i===260&&k<=18)ctx.moveTo(x,y)
+   else if((i>=260&&i<=300&&k<=18)||y>=306-37*Math.sin(x/93)||Math.abs(x)>=252)ctx.moveTo(x,y)
+   else ctx.lineTo(x,y)
+  }
+  ctx.stroke()
+ }
+ ctx.restore()
+ for(let i=0;i<100;i++){
+  const x=r()*w,y=r()*h
+  ctx.fillStyle=r()>.45?'#adfa3455':'#121913'
+  ctx.fillRect(x,y,5+r()*86,1+r()*4)
+ }
+ for(let i=0;i<40;i++){
+  const y=r()*h,d=1+r()**3*10,dx=(r()-.5)*72
+  ctx.drawImage(c,200,y,800,d,200+dx,y,800,d)
+ }
+ ctx.fillStyle='#04070655'
+ for(let y=0;y<h;y+=5)ctx.fillRect(0,y,w,2)
+ ctx.fillStyle='#c2ff52';ctx.font='19px Consolas,monospace'
+ ctx.fillText('FIG. 01   /   ID',42,56);ctx.fillText('BIO_01',1080,684)
+ ctx.fillStyle='#bbfc6c82';ctx.font='15px Consolas,monospace'
+ for(let j=0;j<11;j++)ctx.fillText(Math.floor(r()*65536).toString(2).padStart(16,'0'),45,445+18*j)
+ for(let i=0;i<62;i++)ctx.fillRect(1020+i*2,50,r()*2,38)
+ for(let x of [250,950])for(let y of [80,650]){
+  ctx.fillStyle='#cbfa98';ctx.fillRect(x,y,x===250?38:-38,2);ctx.fillRect(x,y,2,y===80?38:-38)
+ }
+ const line=ctx.createLinearGradient(110,0,1090,0)
+ ;['#bbff3600','#c7ff6799','#ecffcf','#c7ff6799','#bbff3600'].forEach((col,i)=>line.addColorStop(i/4,col))
+ ctx.fillStyle=line;ctx.shadowBlur=16;ctx.shadowColor='#a6ff35';ctx.fillRect(110,384,980,4)
+}
+function menu(){
+ el('tabs').innerHTML=[0,1,2,3,4,6].map(i=>`<button id="tab${i}" class="${page===i?'on':''}" onclick="navigate(${i})">${topics[i]||'Nga – Ukraine'}</button>`).join('')
+ el('book').innerHTML=icon(5,21,page===5)
+ if(page!==5)el('tabs').scrollLeft=el('tab'+page).offsetLeft-el('tabs').offsetLeft
+}
+let warMode=false
+function render(){
+ menu()
+ const q=fold(el('query').value.trim())
+ const src=page===5?Object.values(saved).map(s=>s[0]):items
+ const list=src.filter(a=>accepts(a)&&(!page||page===5||a.topic===page||page===6&&a.war&&(!warMode||/cho biết|said/i.test(a.intro)))&&fold(a.title+' '+a.intro+' '+a.source).includes(q))
+ groups=cluster(list)
+ if(sort)groups.reverse()
+ const lead=page===0&&!q&&!sort&&groups[0]?.main.url==='demo-0',a=groups[0]?.main
+ el('view').innerHTML=(lead?`<article class="hero"><section><div class="tag">// &nbsp; Tiêu điểm <span>Bảo mật</span></div><h1><button onclick="read(0)">Mật khẩu sắp<br>biến mất<span style="color:var(--lime)">?</span></button></h1><p>${a.intro}</p><div class="actions"><button class="primary" onclick="read(0)">Đọc nhanh ${icon(6)}</button>${mark(0)}</div></section><button class="art" aria-label="Mở bài tiêu điểm" onclick="read(0)"><canvas id="finger" width="1200" height="730"></canvas></button></article>`:'')+
+ (page===6?`<div class="warNav"><button class="${!warMode?'on':''}" onclick="warMode=false;render()">Diễn biến</button><button class="${warMode?'on':''}" onclick="warMode=true;render()">Phát biểu</button></div>`:'')+
+ `<div class="bar heading"><h2>${q?'Kết quả tìm kiếm':page===6?'Nga – Ukraine':page===5?'Đã lưu':page?topics[page]:'Dòng tin'}<span>_</span></h2><div class="filters">${['all','vi','world'].map((m,i)=>`<button class="${mode===m?'on':''}" onclick="mode='${m}';render()">${['Tất cả','Tiếng Việt','Quốc tế'][i]}</button>`).join('')}<select aria-label="Thứ tự" onchange="sort=this.selectedIndex;render()"><option>Mới nhất</option><option ${sort?'selected':''}>Cũ nhất</option></select></div></div>`+
+ groups.map(({main:a},i)=>i===0&&lead?'':`<article class="row"><time>${new Date(a.published).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</time><button class="picture" aria-label="Đọc tin" onclick="read(${i})">${thumb(a.topic)}</button><div class="tag" style="--accent:${colors[a.topic]}">${topics[a.topic]}</div><h3><button class="title" onclick="read(${i})">${a.title}</button></h3><div class="meta">${badge(a)} ${a.source}</div>${mark(i)}</article>`).join('')+
+ `<div class="note">${groups.length?'Tin minh họa cho bản duyệt giao diện.':page===5?'Chưa có tin đã lưu phù hợp.':'Không tìm thấy bài phù hợp.'}</div>`
+ draw()
+}
+el('date').textContent=new Date().toLocaleDateString('vi-VN')
+el('query').oninput=render
+document.onkeydown=e=>{if(e.key==='/'&&document.activeElement!==el('query')){e.preventDefault();el('query').focus()}}
+
+const demo=[
+[2,'Mạng vệ tinh thế hệ mới mở rộng kết nối toàn cầu','Các trạm mặt đất bắt đầu thử nghiệm đường truyền tốc độ cao, đưa Internet tới vùng núi và các đảo xa.'],
+[4,'Trợ lý AI có thể phiên dịch trực tiếp trên điện thoại','Mô hình nhỏ hoạt động ngay trên thiết bị, hỗ trợ hội thoại hai chiều khi không có kết nối mạng.'],
+[3,'Khóa truy cập dần thay thế mật khẩu truyền thống','Các nền tảng lớn đang đưa tính năng đăng nhập bằng sinh trắc học đến nhiều người dùng hơn.'],
+[1,'Nga và Ukraine tiếp tục đối thoại về viện trợ nhân đạo','Ukraine cho biết cuộc họp tập trung vào việc hỗ trợ người dân và khôi phục dịch vụ thiết yếu.'],
+[2,'Thử nghiệm pin thể rắn trên xe buýt đô thị','Các nhà nghiên cứu theo dõi độ bền của pin qua nhiều chu kỳ sạc nhanh.'],
+[1,'Các thành phố ven biển cùng lập quỹ chống ngập','Nguồn vốn ưu tiên hệ thống thoát nước và phục hồi rừng ngập mặn.'],
+[1,'Châu Âu đề xuất hỗ trợ các bệnh viện Ukraine','EU cho biết kế hoạch tập trung vào thiết bị y tế và nguồn điện dự phòng.'],
+[4,'Thư viện mở kho dữ liệu tiếng Việt','Các văn bản được phân loại theo thể loại và vùng miền.'],
+[3,'New privacy controls arrive in mobile browsers','A single dashboard shows which sites have recently accessed the microphone.','EN'],
+[1,'UN calls for expanded aid to Ukraine','The UN said humanitarian teams need better access to local communities.','EN'],
+[2,'First coastal stations test satellite broadband','Engineers measure coverage on the island network.','EN'],
+[4,'Smaller AI models learn regional accents','Researchers evaluate speech recognition across several languages.','EN']]
+demo.splice(2,1)
+demo.unshift([3,'Mật khẩu sắp biến mất?','Vân tay và khuôn mặt đang thay thế những chuỗi ký tự khó nhớ. Điều gì xảy ra khi chiếc điện thoại trở thành chìa khóa của mọi tài khoản?'])
+;[demo[1],demo[2]]=[demo[2],demo[1]]
+items=demo.map(([topic,title,intro,lang='VI'],i)=>({topic,title,intro,lang,war:/Ukraine/.test(title),published:Date.now()-(i*13+3)*60000,source:['','Quốc tế','Khoa học','An toàn số','Tạp chí AI'][topic],url:'demo-'+i}))
+mode='all'
+const tick=()=>el('clock').textContent=new Date().toLocaleTimeString('vi-VN',{hour12:false,timeZone:'Asia/Ho_Chi_Minh'})
+tick();setInterval(tick,1000)
+route()
+</script></html>

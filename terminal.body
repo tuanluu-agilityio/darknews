@@ -1,0 +1,79 @@
+﻿function draw(){
+ const c=el('finger')
+ if(!c)return
+ const ctx=c.getContext('2d'),w=1200,h=730
+ let seed=420,r=()=>((seed=seed*16807%2147483647)/2147483647)
+ ctx.fillStyle='#10150f';ctx.fillRect(0,0,w,h)
+ const glow=ctx.createRadialGradient(600,370,30,600,370,500)
+ glow.addColorStop(0,'#273819');glow.addColorStop(1,'#0b0f0b')
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)
+ ctx.fillStyle='#99cd673b'
+ for(let x=0;x<w;x+=25)for(let y=0;y<h;y+=25)ctx.fillRect(x,y,2,2)
+ ctx.save();ctx.translate(603,366);ctx.rotate(.29)
+ ctx.lineCap='round'
+ for(let k=0;k<28;k++){
+  let rx=12+k*9.1,ry=rx*1.21
+  ctx.lineWidth=4.8+r()*1.6
+  ctx.strokeStyle=k%5===0?'#dcff95':'#b4fc41'
+  ctx.shadowColor='#a6ff35';ctx.shadowBlur=4
+  ctx.beginPath()
+  for(let i=0;i<570;i++){
+   let t=i/569*6.283+.22,x=rx*Math.sin(t),y=-ry*Math.cos(t)+19
+   const bend=Math.exp(-((x+60)**2+(y-62)**2)/25000)
+   x+=27*bend+7*Math.cos(.023*y)+6*Math.sin(.032*x+.016*y)
+   y+=19*Math.cos(x/75)+20*Math.sin(.019*x+.007*y)-66*bend
+   if(i===0||r()<.003||i===260&&k<=18)ctx.moveTo(x,y)
+   else if((i>=260&&i<=300&&k<=18)||y>=306-37*Math.sin(x/93)||Math.abs(x)>=252)ctx.moveTo(x,y)
+   else ctx.lineTo(x,y)
+  }
+  ctx.stroke()
+ }
+ ctx.restore()
+ for(let i=0;i<100;i++){
+  const x=r()*w,y=r()*h
+  ctx.fillStyle=r()>.45?'#adfa3455':'#121913'
+  ctx.fillRect(x,y,5+r()*86,1+r()*4)
+ }
+ for(let i=0;i<40;i++){
+  const y=r()*h,d=1+r()**3*10,dx=(r()-.5)*72
+  ctx.drawImage(c,200,y,800,d,200+dx,y,800,d)
+ }
+ ctx.fillStyle='#04070655'
+ for(let y=0;y<h;y+=5)ctx.fillRect(0,y,w,2)
+ ctx.fillStyle='#c2ff52';ctx.font='19px Consolas,monospace'
+ ctx.fillText('FIG. 01   /   ID',42,56);ctx.fillText('BIO_01',1080,684)
+ ctx.fillStyle='#bbfc6c82';ctx.font='15px Consolas,monospace'
+ for(let j=0;j<11;j++)ctx.fillText(Math.floor(r()*65536).toString(2).padStart(16,'0'),45,445+18*j)
+ for(let i=0;i<62;i++)ctx.fillRect(1020+i*2,50,r()*2,38)
+ for(let x of [250,950])for(let y of [80,650]){
+  ctx.fillStyle='#cbfa98';ctx.fillRect(x,y,x===250?38:-38,2);ctx.fillRect(x,y,2,y===80?38:-38)
+ }
+ const line=ctx.createLinearGradient(110,0,1090,0)
+ ;['#bbff3600','#c7ff6799','#ecffcf','#c7ff6799','#bbff3600'].forEach((col,i)=>line.addColorStop(i/4,col))
+ ctx.fillStyle=line;ctx.shadowBlur=16;ctx.shadowColor='#a6ff35';ctx.fillRect(110,384,980,4)
+}
+function menu(){
+ el('tabs').innerHTML=[0,1,2,3,4,6].map(i=>`<button id="tab${i}" class="${page===i?'on':''}" onclick="navigate(${i})">${topics[i]||'Nga – Ukraine'}</button>`).join('')
+ el('book').innerHTML=icon(5,21,page===5)
+ if(page!==5)el('tabs').scrollLeft=el('tab'+page).offsetLeft-el('tabs').offsetLeft
+}
+let warMode=false
+function render(){
+ menu()
+ const q=fold(el('query').value.trim())
+ const src=page===5?Object.values(saved).map(s=>s[0]):items
+ const list=src.filter(a=>accepts(a)&&(!page||page===5||a.topic===page||page===6&&a.war&&(!warMode||/cho biết|said/i.test(a.intro)))&&fold(a.title+' '+a.intro+' '+a.source).includes(q))
+ groups=cluster(list)
+ if(sort)groups.reverse()
+ const lead=page===0&&!q&&!sort&&groups[0]?.main.url==='demo-0',a=groups[0]?.main
+ el('view').innerHTML=(lead?`<article class="hero"><section><div class="tag">// &nbsp; Tiêu điểm <span>Bảo mật</span></div><h1><button onclick="read(0)">Mật khẩu sắp<br>biến mất<span style="color:var(--lime)">?</span></button></h1><p>${a.intro}</p><div class="actions"><button class="primary" onclick="read(0)">Đọc nhanh ${icon(6)}</button>${mark(0)}</div></section><button class="art" aria-label="Mở bài tiêu điểm" onclick="read(0)"><canvas id="finger" width="1200" height="730"></canvas></button></article>`:'')+
+ (page===6?`<div class="warNav"><button class="${!warMode?'on':''}" onclick="warMode=false;render()">Diễn biến</button><button class="${warMode?'on':''}" onclick="warMode=true;render()">Phát biểu</button></div>`:'')+
+ `<div class="bar heading"><h2>${q?'Kết quả tìm kiếm':page===6?'Nga – Ukraine':page===5?'Đã lưu':page?topics[page]:'Dòng tin'}<span>_</span></h2><div class="filters">${['all','vi','world'].map((m,i)=>`<button class="${mode===m?'on':''}" onclick="mode='${m}';render()">${['Tất cả','Tiếng Việt','Quốc tế'][i]}</button>`).join('')}<select aria-label="Thứ tự" onchange="sort=this.selectedIndex;render()"><option>Mới nhất</option><option ${sort?'selected':''}>Cũ nhất</option></select></div></div>`+
+ groups.map(({main:a},i)=>i===0&&lead?'':`<article class="row"><time>${new Date(a.published).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</time><button class="picture" aria-label="Đọc tin" onclick="read(${i})">${thumb(a.topic)}</button><div class="tag" style="--accent:${colors[a.topic]}">${topics[a.topic]}</div><h3><button class="title" onclick="read(${i})">${a.title}</button></h3><div class="meta">${badge(a)} ${a.source}</div>${mark(i)}</article>`).join('')+
+ `<div class="note">${groups.length?'Tin minh họa cho bản duyệt giao diện.':page===5?'Chưa có tin đã lưu phù hợp.':'Không tìm thấy bài phù hợp.'}</div>`
+ draw()
+}
+el('date').textContent=new Date().toLocaleDateString('vi-VN')
+el('query').oninput=render
+document.onkeydown=e=>{if(e.key==='/'&&document.activeElement!==el('query')){e.preventDefault();el('query').focus()}}
+

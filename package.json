@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "fast-xml-parser": "^5.12.1",
+    "html-to-text": "^10.0.1"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "type": "module"
+}

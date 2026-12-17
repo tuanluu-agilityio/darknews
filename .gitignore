@@ -1,0 +1,7 @@
+node_modules/
+*.sqlite*
+.env
+dist/
+.netlify/
+.claude/settings.local.json
+*.zip

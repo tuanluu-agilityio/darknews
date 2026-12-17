@@ -1,0 +1,223 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Điểm Tin · HUD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0e13;color:#f3f6fa;font:14px/1.5 "Segoe UI",Arial,sans-serif;--line:#242933;--mint:#55e2bc;--soft:#97a3b5}button,input,select{font:inherit;color:inherit;background:none;border:0;padding:0}button,select,summary{cursor:pointer}button:hover,summary:hover,.on{color:var(--mint)}svg{display:block;flex:none}aside{position:fixed;inset:0 auto 0 0;background:#10141b;border-right:1px solid var(--line);width:212px;padding:0 16px;display:flex;flex-direction:column;overflow:auto}strong,header,.bar,.meta,aside button,.tools,.trend,.source,.tag,.search{display:flex;align-items:center}strong{height:70px;font-size:24px;letter-spacing:-1px;gap:9px;padding-left:10px;flex:none}aside button{width:100%;gap:13px;color:#b5becc;padding:11px 13px;border-radius:8px;margin:3px 0;font-weight:500}aside button.on,.trend.on{background:#16322f;color:var(--mint)}aside small,footer small{display:block;font-size:11px;font-weight:600;letter-spacing:1.6px;color:#838fa2;margin:25px 13px 10px}aside b{margin-left:auto;font-size:12px;font-weight:500}aside hr{width:100%;border:0;border-top:1px solid var(--line);margin:20px 0 0}footer{margin-top:auto;padding:24px 10px;color:var(--soft);font-size:12px}footer small{margin:0 0 5px;color:var(--mint)}main{margin-left:212px}header{height:70px;padding:0 3%;border-bottom:1px solid var(--line);justify-content:space-between}.search,select{border:1px solid #2b323e;background:#141922;border-radius:8px;padding:9px 13px;color:var(--soft);gap:10px}.search{width:min(48%,460px)}input{width:100%;outline:none;color:white}input::placeholder{color:#8995a7}.search:focus-within{border-color:var(--mint)}kbd{border:1px solid #39404b;padding:0 6px;border-radius:4px}.tools{gap:18px;color:var(--soft);font-size:13px}.avatar{background:#233b3b;color:#8cfad9;font-weight:700;padding:8px;border-radius:50%}.wrap{max-width:1510px;margin:auto;padding:24px 3%}.bar{justify-content:space-between;gap:10px}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-.8px}h2{font-size:19px;letter-spacing:-.35px}.hero,.panel{border:1px solid #29313c;border-radius:15px;overflow:hidden;background:#121720}.hero{margin:19px 0 26px;position:relative;background:#101c23;border-color:#254245}.hero section{position:relative;width:62%;padding:26px 0 26px 29px}.hero h3{font-size:clamp(24px,2.1vw,34px);line-height:1.21;letter-spacing:-.6px;margin:14px 0 10px}.hero p{color:#bdcbd4;font-size:15px;max-width:600px}.hero .meta{margin-top:20px}.hero .save{position:absolute;top:22px;right:22px;background:#0b141dba;border:1px solid #ffffff33;border-radius:8px;padding:8px}.cover{position:absolute;right:0;height:100%;width:56%;mask-image:linear-gradient(90deg,transparent,black 42%)}.tag{gap:8px;font-size:12px;font-weight:600}.flag{color:var(--mint);letter-spacing:1.1px;font-size:11px;background:#123a35;border-radius:5px;padding:4px 9px}.title{text-align:left}.meta{gap:12px;color:var(--soft);font-size:12px}.primary{display:flex;align-items:center;gap:10px;background:var(--mint);color:#0a2821;border-radius:7px;font-weight:650;padding:9px 15px;font-size:14px}.primary:hover{background:#98f9dd;color:black}.columns{display:grid;grid-template-columns:minmax(0,1fr) 29%;gap:26px}.row{display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:20px 0}.row section{flex:1}.row h3{font-size:17px;line-height:1.35;margin:5px 0}.row p{color:#aab4c4;font-size:13px;line-height:1.55}.row .meta{margin-top:8px}.save{color:#9caabe;align-self:flex-start}.save.on{color:var(--mint)}.thumb{width:112px;height:100px;border-radius:10px}.panel{padding:18px 19px;margin-bottom:18px}.panel h2{font-size:16px;margin-bottom:10px;display:flex;gap:10px;align-items:center}.trend,.source{gap:12px;width:100%;padding:12px 0;font-size:13px}.trend+.trend{border-top:1px solid var(--line)}.trend span{color:#8390a4;font:12px monospace}.trend svg,.source b{margin-left:auto}.source{padding:7px 0}.source span{width:75px}.source i{flex:1;border-radius:4px;height:6px;background:#242b36}.source em{display:block;height:100%;border-radius:4px}.source b{color:#bbc5d2;font-weight:500}select{font-size:13px;padding:7px 10px;color:#cbd2df}dialog{width:min(560px,94%);padding:26px;background:#151b24;color:inherit;border-radius:14px;border:1px solid #374454}dialog::backdrop{background:#050810bf}dialog h2{font-size:24px;line-height:1.35;margin:20px 0}dialog p{color:#c3ccda;margin:12px 0 20px}details{border-top:1px solid #303844;padding:14px 0}dialog .bar{margin-bottom:12px}#feed>p{margin-top:22px;color:var(--soft)}
+@media(max-width:1100px){.columns{grid-template-columns:1fr}.rail{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hero section{width:75%}}
+@media(max-width:820px){aside{position:static;width:100%;padding:0 3%;border:0}aside small,aside hr,footer,aside b,.tools time,kbd{display:none}strong{height:54px;padding:0}nav{display:flex;overflow:auto}aside button{width:auto;white-space:nowrap;padding:8px 10px;gap:6px}main{margin:0}header{height:56px}.search{width:80%}.wrap{padding-top:13px}.hero section{width:100%;padding:20px}.cover{width:100%;opacity:.45;mask-image:linear-gradient(0deg,transparent,#000)}.hero p{font-size:14px}.hero .save{top:12px;right:12px}.thumb{width:72px;height:76px}.row{gap:10px;align-items:flex-start}.row h3{font-size:16px}.rail{display:block}.hero .meta{font-size:11px;gap:7px}.primary{padding:8px;font-size:13px}h1{font-size:23px}.row p{margin-left:-82px;margin-top:17px}.row .meta{margin-left:-82px}.row section{min-width:0}}
+.save{flex:none}.save svg{width:20px;height:21px}.row section{min-width:0}.war .columns{grid-template-columns:minmax(0,1fr) 37%;gap:20px}.war .panel{padding:20px}.war .rail{display:block}.war h1{font-size:32px}.notice{color:#ffce85;font-size:13px;margin:7px 0 21px}.filters{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.filters button{border:1px solid #303a49;border-radius:7px;padding:6px 10px;font-size:13px;color:#bbc6d6}.filters button.on{background:#193932;color:var(--mint);border-color:#286054}.event{padding:0 0 25px 21px;border-left:1px solid #344251;position:relative;margin-left:5px}.event:before{content:'';position:absolute;width:9px;height:9px;background:#68788d;border-radius:50%;left:-5px;top:6px}.event:first-child:before{background:var(--mint);box-shadow:0 0 0 4px #55e2bc22}.event h3{font-size:18px;line-height:1.35;margin:7px 0}.war p{font-size:14px;color:#b6c2d2;margin:6px 0 9px}.war summary{font-size:13px;color:#79b6ff}.war details{padding:0;border:0}.war details p{font-size:13px;padding:10px;background:#0b1017;border-radius:6px}.voice{padding:13px 0;border-top:1px solid var(--line)}.voice b{font-size:15px}.voice time,.muted{color:var(--soft);font-size:12px}.voice p{margin:4px 0}.war .tag{font-size:12px}.war .meta{flex-wrap:wrap}.war time{font-variant-numeric:tabular-nums}.war .bar{flex-wrap:wrap}.war .panel h2{font-size:18px}
+@media(max-width:1040px){.war .columns{grid-template-columns:1fr}.war .panel{padding:15px}.war h1{font-size:25px}}
+@media(max-width:820px){#warBtn{order:-1}.war .columns{gap:0}}
+
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.meta{flex-wrap:wrap}.trend{text-align:left;line-height:1.45}.row section,.hero section,.panel,dialog{overflow-wrap:anywhere}.row p,.hero p,.voice p,.event p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.more{padding:14px;color:var(--mint)}.voice .title{display:block;margin:6px 0}.event summary{margin-top:8px}.tools button{font-size:12px}.rail{min-width:0}.status{font-size:12px;color:var(--soft)}.hero{background:#121e27}.cover{opacity:.45}.event .meta,.row .meta{gap:8px}.source{justify-content:space-between}.war .event p{display:block}.tools{margin-left:8px}.source b{flex:none}
+@media(max-width:820px){.tools .avatar{display:none}.tools button{min-width:93px}.row h3{min-height:45px}.war .notice{font-size:12px}.hero section{padding-right:26px}.hero h3{margin-top:22px}.hero .meta{max-width:90%}}
+.languages{display:flex;gap:4px;max-width:1510px;margin:auto;padding:18px 3% 0}.languages button{padding:7px 16px;border-radius:8px;border:1px solid var(--line);color:#b7c1cf;font-weight:500}.languages button[aria-pressed=true]{color:var(--mint);background:#16322f;border-color:#286054}.lang{color:#9dc9f8;font:600 11px/1.45 monospace;border:1px solid #385270;background:#152739;border-radius:4px;padding:1px 5px}.meta button{overflow-wrap:anywhere}.hero .meta button{max-width:100%}.meta{min-width:0}.wrap{padding-top:15px}
+@media(max-width:480px){.languages button{flex:1;padding:7px 4px}}
+.picture{display:block;position:relative;overflow:hidden;flex:none;border-radius:10px}.picture img,.mainPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.picture:hover img{filter:brightness(1.12)}.mainPhoto{opacity:1;mask-image:linear-gradient(90deg,transparent,black 66%)}.hero section{text-shadow:0 1px 5px #07101b}.hero .primary{text-shadow:none}.voice,.event{display:flow-root}.event .picture,.voice .picture{float:right;margin:0 0 10px 12px}.voice .thumb,.trend .thumb{width:66px;height:60px}.voice .title{display:inline;text-align:left}.event .title{display:inline}.trend .title{flex:1}.event .thumb{height:86px}.hero:has(.mainPhoto) svg.cover{opacity:.12}
+@media(max-width:820px){.mainPhoto{opacity:.45;mask-image:linear-gradient(0deg,transparent,#000)}.event .thumb{height:66px}}
+body{--mint:#56edff;--line:#17384b;--soft:#89aabd;color:#e7f6ff;background-color:#030c16;background-image:radial-gradient(ellipse at 65% 0,#08355270,transparent 68%),linear-gradient(#1a678013 1px,transparent 1px),linear-gradient(90deg,#1a678013 1px,transparent 1px);background-size:auto,38px 38px,38px 38px;background-attachment:fixed}
+aside{background:linear-gradient(155deg,#091f31,#030d19 70%);border-color:#16435c}strong{color:#e6fcff;font-size:20px;letter-spacing:2px;font-weight:750;border-bottom:1px solid var(--line)}strong svg,.donut b{filter:drop-shadow(0 0 7px #0cb5fa77)}
+aside small,footer small,.flag,#clock,.tools button,.legend b,.donut small,aside b{font-family:Consolas,monospace;color:#6bc9e8}aside button{border-radius:0;color:#afcbdc}aside button.on,.languages button[aria-pressed=true],.filters button.on{color:#6df1ff;background:linear-gradient(100deg,#0089b74d,#0a466524);box-shadow:inset 3px 0 #58f6ff;border-color:#1b6982}
+aside button.on{clip-path:polygon(0 0,100% 0,100% 75%,94% 100%,0 100%)}.tools button,.flag{color:#ffbe60;letter-spacing:1px;font-size:12px}#clock{font-size:19px;letter-spacing:2px;color:var(--mint)}header{background:#041424ba}.languages button,.filters button,select,.search,.lang{border-radius:3px;background:#071b2c;border-color:#20465f}.languages button{font-size:13px}.lang{color:#82d9fa}.wrap{padding-top:13px}
+.hero,.panel,dialog{border-radius:2px;background:linear-gradient(120deg,#0a2335dc,#051725dc);border:1px solid #24506b;position:relative}
+.hero{background:radial-gradient(ellipse at 74% 48%,#035a7a55,transparent 58%),repeating-linear-gradient(0deg,#1577960e 0 1px,transparent 1px 4px),#061b2c;border-color:#247090;margin:14px 0 24px;box-shadow:inset 0 0 50px #0095bc0d;min-height:312px;display:flex;align-items:center}
+.hero:before,.panel:before,.hero:after,.panel:after{content:"";position:absolute;inset:0 auto auto 0;width:23px;height:11px;border:solid #53e8ff;border-width:2px 0 0 2px;pointer-events:none;z-index:1}.hero:after,.panel:after{inset:auto 0 0 auto;transform:rotate(180deg)}
+.hero section{width:54%;padding:28px 0 28px 32px}.hero h3{font-size:clamp(27px,2.48vw,43px);letter-spacing:-.75px;line-height:1.19}.hero p{color:#b5d2df}.cover{opacity:1;mask-image:none;width:50%;height:96%;top:2%;right:0}.hero .save{border-color:#247090;border-radius:2px;color:#69dbff;top:14px;right:14px}
+.flag{background:#382c18;border:1px solid #815b29;border-radius:2px}.primary{color:#031820;background:#69efff;border-radius:0;clip-path:polygon(0 0,100% 0,100% 75%,92% 100%,0 100%);padding:10px 19px}h1{font-size:26px}h2:before{content:'//';margin-right:9px;font:700 16px Consolas;color:#4adbef}.panel h2{gap:0}.panel{padding:16px 19px}.picture,.thumb{border-radius:3px}.picture{border:1px solid #27627a}.row p{color:#a4bfd1}.row h3{font-size:18px}.save{color:#719cb2}.save.on{color:var(--mint)}.columns{grid-template-columns:minmax(0,1fr) max(310px,30%)}.statbody{display:flex;align-items:center;gap:20px;padding:9px 0}.donut{display:grid;place-content:center;text-align:center;width:108px;height:108px;flex:none;border-radius:50%;background:radial-gradient(circle,#082135 55%,transparent 56%),repeating-conic-gradient(#42dfff 0 2deg,transparent 2deg 6deg);outline:1px solid #25678b;outline-offset:4px;margin:5px}.donut b{font:32px Consolas;color:#82f7ff}.donut small{font-size:10px;letter-spacing:1px}.legend{flex:1}.legend button{display:flex;gap:7px;align-items:center;width:100%;padding:4px 0;font-size:13px}.legend b{margin-left:auto}.legend i{width:7px;height:7px}.sectionHead .tag{color:var(--mint)}dialog{background:#071b2c}
+@media(max-width:1100px){.columns{grid-template-columns:1fr}.rail{display:block}}
+@media(max-width:820px){.hero{display:block}.cover{position:relative;width:100%;height:195px;display:block;margin:10px auto 0}.hero section{width:100%;padding:12px 17px 20px}.hero h3{font-size:24px;margin:11px 0}.hero p{font-size:14px}.hero .meta{max-width:100%;margin-top:13px}.hero .primary{padding:9px 11px}.row h3{font-size:16px}#clock{display:none}.tools button{font-size:10px;min-width:118px}.languages{padding-top:10px}.languages button{padding:5px}.wrap{padding-top:8px}h1{font-size:22px}.hero{margin:8px 0 15px}#tab6{order:0}aside button{font-size:13px}.war .columns{display:block}.search{padding:7px}.statbody{justify-content:center}.legend{max-width:190px}}
+@media(max-width:820px){.tools button{font-size:0;min-width:78px}.tools button:after{content:"● TIN MẪU";font-size:11px}}
+</style><aside><strong><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#54eaff"><circle cx="20" cy="20" r="18" stroke-dasharray="26 3 5 4" stroke-width="2"/><circle cx="20" cy="20" r="13"/><path d="M11 15H29L20 30Z" fill="#13c8f7" stroke-width="2"/><path d="M16 18H24L20 25Z" fill="#eaffff"/></svg>ĐIỂM TIN</strong><nav id="tabs"></nav><footer><small>◈ &nbsp; HUD &nbsp; / &nbsp; 01</small>Giao diện thử nghiệm</footer></aside>
+<main><header><label class="search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="5.6"/><path d="M11 11L17 17"/></svg><input type="search" id="query" placeholder="Tìm tin tức, chủ đề…" aria-label="Tìm tin"><kbd>/</kbd></label><div class="tools"><time id="date"></time><span id="clock"></span></div></header>
+<div class="languages" role="group" aria-label="Ngôn ngữ tin"><button data-mode="all">Tất cả</button><button data-mode="vi">Tiếng Việt</button><button data-mode="world">Quốc tế</button></div><div class="wrap" id="view">Đang tải tin…</div></main><dialog id="reader"></dialog><script>const topics=['Tổng quan','Thế giới','Công nghệ','Bảo mật','AI']
+const colors=['#47eaff','#ffb568','#64b4ff','#54e3bd','#be99ff']
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20q9-10 0-20','M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3','M12 2L3 6v5q0 7 9 11q9-4 9-11V6zM8 12l3 3 5-6','M10 3Q9 11 2 12q7 1 8 9q1-8 8-9q-7-1-8-9M19 2v6m-3-3h6','M5 3h14v18l-7-5-7 5z','M4 12h16m-6-6 6 6-6 6','M2 18l7-7 4 4 9-10m-7 0h7v7']
+function icon(i,s=18,fill=false){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="${fill?'currentColor':'none'}"><path d="${paths[i]}"/></svg>`}
+const rep=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('')
+function cover(){
+ const cy='#55eaff',amber='#ffb54c'
+ const ring=(r,w,d,c=cy,o=.65,rot=0)=>`<circle r="${r}" stroke="${c}" opacity="${o}" stroke-width="${w}" stroke-dasharray="${d}" transform="rotate(${rot})"/>`
+ const lines=rep(120,n=>`<path d="M0 -149v${n%10===0?12:n%5===0?8:4}" transform="rotate(${n*3})" opacity="${n%5===0?1:.45}"/>`)
+ return `<svg class="cover" viewBox="-278 -173 556 346" fill="none" stroke="#47dfff" aria-hidden="true">
+ <defs><radialGradient id="orb"><stop stop-color="#046495" stop-opacity=".18"/><stop offset=".88" stop-color="#0087be" stop-opacity=".28"/><stop offset="1" stop-color="#39ccff" stop-opacity=".72"/></radialGradient>
+ <radialGradient id="haze"><stop stop-color="#1eeaff" stop-opacity=".44"/><stop offset="1" stop-color="#00caff" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" patternUnits="userSpaceOnUse" width="3.6" height="3.6"><circle r="1.35" cx="1.8" cy="1.8" fill="#84f8ff" stroke="none"/></pattern><clipPath id="globe"><circle r="108"/></clipPath></defs>
+ <ellipse rx="257" ry="195" fill="url(#haze)" stroke="none"/>
+ ${rep(2,n=>`<g transform="scale(${n?-1:1} 1)" opacity=".65"><path d="M139 -43h31l20 -20h54M134 67h39l12 12h57M155 0h32m10 0h45" stroke-width=".65"/><circle cx="191" cy="-63" r="3" fill="#ffb54c" stroke="none"/>${rep(14,k=>`<path d="M${186+k*4} 70v-5"/>`)}</g>`)}
+ <g transform="rotate(-17)">${ring(162,1,'103 14 18 22',cy,.35)}${ring(157,3,'64 146 4 15',cy,.85)}${ring(155,2,'23 378',amber,1,70)}${lines}${ring(134,1,'4 4')}${ring(127,6,'80 34 9 4 7 27 102 135',cy,.5)}${ring(127,4,'32 360',amber,.95,82)}${ring(118,1,'500 10')}${ring(114,2,'100 85 16 3',cy,.8)}
+ <circle r="108" fill="url(#orb)"/><g clip-path="url(#globe)"><g opacity=".32" stroke-width=".65">${rep(6,n=>`<ellipse rx="${n*18}" ry="108"/><ellipse ry="${n*18}" rx="108"/>`)}</g>
+ <path stroke="#64f9ff" stroke-width=".5" fill="url(#dots)" d="M-113-33L-86-61 -64-65 -52-83 -28-76 -35-93 -16-95 -8-79 9-85 33-79 52-68 66-69 100-45 104-27 88-32 78-15 63-11 68-2 51 2 51 20 41 30 29 14 17 6 11 22 2 32 -4 12 -17-4 -29-4 -21 8 -38 15 -52-9 -76-21 -82-35 -99-22Z M-105-20L-66-12 -48 12 -29 17 -52 33 -58 62 -76 79 -109 40Z M42 54L67 46 74 37 84 57 69 86 51 80 48 68 28 72Z M20 27L40 46 60 44 35 37Z M76 17L88 25 81 31Z M90-16L86-1 74 4 85-12Z M-47 59L-39 45 -42 64Z"/>
+ </g></g>
+ ${[[-72,-13,50,3],[-72,-13,63,49],[50,3,16,-68],[50,3,63,49],[-21,27,50,3]].map(([x,y,u,v])=>`<path d="M${x} ${y}Q${(x+u)/2} ${Math.min(y,v)-43} ${u} ${v}" stroke="#b7faff" opacity=".85"/><g transform="translate(${u} ${v})"><circle r="8" stroke="#ffbd50" opacity=".7"/><circle r="3" fill="#ffd986" stroke="#fff"/></g>`).join('')}
+ <g font-family="Consolas,monospace" font-size="10" letter-spacing="1.5" stroke="none" fill="#74dafc"><text x="-246" y="-71">UTC +07</text><text x="194" y="-71">RSS</text><text x="192" y="94">01 / 04</text></g></svg>`
+}
+
+function thumb(t){return `<svg class="thumb" viewBox="-60 -55 120 110" preserveAspectRatio="xMidYMid slice" style="color:${colors[t]};background:${['','#35241f','#112443','#08302e','#211738'][t]}"><g fill="none" stroke="currentColor">${t===4?rep(42,k=>'<ellipse rx="46" ry="19" transform="rotate('+k*4.3+') skewX('+Math.sin(k/6)*35+')" opacity=".72"/>'):t===1?rep(16,k=>'<ellipse rx="'+(45-k*2.9)+'" ry="45" transform="rotate(30)" opacity=".62"/>'):rep(18,k=>'<path opacity=".34" d="M-60 '+(k*7-55)+'h27l17 17h80"/>')+(t===3?'<path d="M0-34L-29-23V-4Q-29 21 0 35Q29 21 29-4V-23Z" fill="#0b423f" stroke-width="3"/><path d="M-13 0l9 10 17-21" stroke-width="5"/>':'<rect x="-29" y="-29" width="58" height="58" fill="#123565" stroke-width="4"/>')}</g></svg>`}
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+
+const el=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const time=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})
+const sides=['Tất cả','Ukraine','Nga','Mỹ','Châu Âu','NATO','Trung Quốc']
+const names=[/ukrain|kiev|kyiv|zelensk|укра[їи]н|зеленсь?к|乌克兰|烏克蘭/i,/(^|\s)nga\b|moskva|putin|kremlin|russia|moscow|росс|росі|путин|путін|俄罗斯|俄羅斯/i,/\bMỹ(?!\p{L})|washington|trump|nhà trắng|united states|\bU\.?S\b|white house|сша|трамп|美国|美國/iu,/châu âu|\bEU\b|brussels|berlin|paris|europe|европ|європ|欧洲|歐洲/i,/nato|нато|北约|北約/i,/trung quốc|bắc kinh|tập cận bình|china|chinese|beijing|китай|китаю|中国|中國/i]
+let mode='all'
+try{mode=localStorage.hudMode||'all'}catch{}
+for(const button of document.querySelectorAll('[data-mode]')){
+ button.onclick=()=>{
+  mode=button.dataset.mode
+  try{localStorage.hudMode=mode}catch{}
+  limit=20;voiceLimit=6;render()
+ }
+}
+function accepts(a){
+ return mode==='all'||(mode==='vi')===((a.lang||'VI')==='VI')
+}
+const badge=a=>'<span class="lang">'+esc(a.lang||'VI')+'</span>'
+const routes=['','the-gioi','cong-nghe','bao-mat','ai','da-luu','nga-ukraine']
+let page=0,items=[],groups=[],checks=[],saved={},limit=20,sort=0,kind=0,side=0,voiceLimit=6,busy=false
+try{saved=JSON.parse(localStorage.hudSaves||'{}')}catch{}
+function navigate(i){
+ location.hash=routes[i]
+ route()
+}
+function route(){
+ page=Math.max(0,routes.indexOf(location.hash.slice(1)))
+ el('query').value=''
+ limit=20;side=kind=sort=0;voiceLimit=6
+ render();scrollTo(0,0)
+}
+window.onhashchange=route
+function menu(){
+ el('tabs').innerHTML=[0,5,1,2,3,4,6].map(i=>`${i===1?'<hr><small>CHỦ ĐỀ</small>':i===6?'<hr><small>CHUYÊN ĐỀ</small>':i===0?'<small>ĐIỀU HƯỚNG</small>':''}<button class="${page===i?'on':''}" id="tab${i}" onclick="navigate(${i})"><span style="color:${colors[i]||'inherit'}">${i===6?'◉':icon(i)}</span>${topics[i]|| (i===5?'Đã lưu':'Nga – Ukraine')}<b>${i===5?Object.values(saved).filter(v=>accepts(v[0])).length:i===6||!i?'':items.filter(x=>accepts(x)&&x.topic===i).length}</b></button>`).join('')
+ el('tabs').scrollLeft=Math.max(0,el('tab'+page).offsetLeft-14)
+}
+function cluster(rows){
+ const list=[]
+ for(const a of rows){
+  const words=new Set(a.title.toLowerCase().match(/[\p{L}\d]+/gu)||[])
+  const g=list.find(b=>{
+   if(b.main.lang!==a.lang||b.main.topic!==a.topic||Math.abs(b.main.published-a.published)>86400000)return false
+   if(a.title===b.main.title)return true
+   if(words.size<7||b.words.size<7)return false
+   let n=0
+   for(const w of words)if(b.words.has(w))n++
+   return 2*n/(words.size+b.words.size)>=.76
+  })
+  if(g){g.rows.push(a);g.sources.add(a.source)}
+  else list.push({main:a,rows:[a],sources:new Set([a.source]),words})
+ }
+ return list
+}
+function mark(i){
+ const active=!!saved[groups[i].main.url]
+ return `<button class="save ${active?'on':''}" aria-label="${active?'Bỏ lưu':'Lưu tin'}" onclick="toggle(${i})">${icon(5,20,active)}</button>`
+}
+function toggle(i){
+ const g=groups[i],d=el('reader')
+ if(saved[g.main.url])delete saved[g.main.url]
+ else saved[g.main.url]=g.rows
+ try{localStorage.hudSaves=JSON.stringify(saved)}catch{alert('Trình duyệt không lưu được dữ liệu.')}
+ if(d.open)d.close()
+ render()
+}
+const sourceLink=a=>`<a target="_blank" rel="noopener noreferrer" href="${esc(a.url)}">${esc(a.source)} ↗</a>`
+function meta(i){
+ const g=groups[i],a=g.main
+ return `${badge(a)}<button onclick="read(${i})">${esc(a.source)}${g.sources.size>1?' + '+(g.sources.size-1)+' báo':''}</button><time>${time(a.published)}</time>`
+}
+function show(html){
+ const d=el('reader')
+ d.innerHTML='<div class="bar"><b>Darknews</b><button onclick="el(\'reader\').close()">Đóng ×</button></div>'+html
+ d.showModal();d.scrollTop=0
+}
+function photo(i,big=false){
+ const a=groups[i].main
+ const image=a.image?.startsWith('https://')?`<img src="${esc(a.image)}" alt="" referrerpolicy="no-referrer" loading="${big?'eager':'lazy'}" decoding="async" onerror="this.remove()">`:''
+ if(big)return cover()+(image?'<div class="cover mainPhoto">'+image+'</div>':'')
+ return `<button class="picture" aria-label="Đọc bài" onclick="read(${i})">${thumb(a.topic)}${image}</button>`
+}
+function card(i,big=false){
+ const a=groups[i].main,t=a.topic
+ return `<article class="${big?'hero':'row'}">${photo(i,big)}<section><div class="tag" style="color:${colors[t]}">${big?'<span class="flag">◆ &nbsp; TIÊU ĐIỂM</span>':icon(t,15)} ${topics[t]}</div><h3><button class="title" onclick="read(${i})">${esc(a.title)}</button></h3><p>${esc(a.intro)}</p><div class="meta">${big?'<button class="primary" onclick="read('+i+')">Đọc nhanh '+icon(6,16)+'</button>':''}${meta(i)}</div></section>${mark(i)}</article>`
+}
+function more(n){return n>limit?'<button class="more" onclick="limit+=20;render()">Xem thêm ↓</button>':''}
+function home(){
+ const top=!page&&!el('query').value&&!sort&&groups.length
+ const start=top?1:0
+ const counts={}
+ for(const g of groups)for(const s of g.sources)counts[s]=(counts[s]||0)+1
+ const picks=[1,3,2,4].map(t=>groups.findIndex((g,i)=>i>=start&&g.main.topic===t)).filter(i=>i>=0)
+ return `<div class="bar sectionHead"><h1>${topics[page]||'Đã lưu'}</h1><button class="tag" onclick="navigate(6)">Nga – Ukraine ↗</button></div>
+ ${top?card(0,true):'<br>'}<div class="columns"><section><div class="bar"><h2>Dòng tin</h2><select id="sort" aria-label="Sắp xếp" onchange="sort=this.selectedIndex;render()"><option>Mới nhất</option><option ${sort?'selected':''}>Nhiều báo nhất</option></select></div>
+ ${groups.slice(start,limit).map((_,i)=>card(i+start)).join('')||(!groups.length?empty():'')}${more(groups.length)}</section>
+ <div class="rail">${stats()}${picks.length?`<div class="panel"><h2>Đọc theo chủ đề</h2>${picks.map(i=>`<div class="trend">${photo(i)}<button class="title" onclick="read(${i})">${esc(groups[i].main.title)}</button></div>`).join('')}</div>`:''}
+ <div class="panel"><h2>Nguồn trong dòng tin</h2>${Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<div class="source">${esc(s)}<b>${n}</b></div>`).join('')}<button class="more" onclick="health()">Trạng thái RSS ↗</button></div></div></div>`
+}
+function filters(labels,n,key){
+ return '<div class="filters">'+labels.map((s,i)=>`<button class="${n===i?'on':''}" onclick="${key}=${i};voiceLimit=6;render()">${s}</button>`).join('')+'</div>'
+}
+function war(){
+ const ids=groups.map((g,i)=>i)
+ const timeline=ids.filter(i=>{
+  const a=groups[i].main,s=a.title+' '+a.intro
+  return !kind||(kind===1?/dân thường|dân sự|sơ tán|nhân đạo|bệnh viện|tù binh|tị nạn|civilian|refugee|humanitarian|prisoner|цивільн|гражданск|平民|难民|難民/i.test(s):kind===2?/đàm phán|đối thoại|ngoại giao|hòa bình|hoà bình|thỏa thuận|hội đàm|diploma|talks|peace|negotiat|переговор|мирн|外交|和平|谈判|談判/i.test(s):groups[i].sources.size>1)
+ })
+ const excerpts=new Map()
+ const voices=ids.filter(i=>{
+  const a=groups[i].main,s=a.title+' '+a.intro
+  const cue=/cho biết|tuyên bố|phát biểu|lên tiếng|kêu gọi|nhấn mạnh|khẳng định|phát ngôn|thông báo|cảnh báo|cho rằng|bác bỏ|nói|đề nghị|\b(said|says|warned|urged|announced|told|denied|called for)\b|заяв|сказа|повідом|сообщ|表示|指出|呼吁|呼籲|宣布|称|稱/i
+  const line=[a.intro,a.title].flatMap(v=>v.split(/(?<=[.!?])\s+/)).find(v=>cue.test(v)&&(!side||names[side-1].test(v)))
+  if(line)excerpts.set(i,line)
+  return !!line
+ })
+ return `<div class="bar"><h1>Nga – Ukraine</h1><button class="primary" onclick="el('voices').scrollIntoView()">Phát biểu ↓</button></div>
+ <div class="notice">Theo giờ đăng của báo (GMT+7) · Tự động lọc từ RSS. Nhiều báo đăng không đồng nghĩa với xác nhận độc lập.</div>
+ <div class="columns"><div class="panel"><h2>Diễn biến mới nhất</h2>${filters(['Tất cả','Dân sự','Ngoại giao','Nhiều báo'],kind,'kind')}
+ ${timeline.slice(0,limit).map(i=>{const a=groups[i].main;return `<article class="event">${photo(i)}<div class="meta">${meta(i)}${mark(i)}</div><h3><button class="title" onclick="read(${i})">${esc(a.title)}</button></h3><p>${esc(a.intro)}</p><button class="read" style="color:#79b6ff" onclick="read(${i})">${groups[i].sources.size>1?'So sánh bài liên quan':'Xem nguồn'} ↗</button></article>`}).join('')||empty()}${more(timeline.length)}</div>
+ <div class="rail"><section class="panel" id="voices"><h2>Phát biểu qua báo chí</h2><span class="muted">Lọc bài có dấu hiệu dẫn lời và nhắc đến bên đã chọn. Bên được nhắc đến có thể khác người phát biểu.</span>${filters(sides,side,'side')}
+ ${voices.slice(0,voiceLimit).map(i=>`<article class="voice">${photo(i)}<div class="meta">${meta(i)}</div><button class="title" onclick="read(${i})"><b>${esc(groups[i].main.title)}</b></button><p>${esc(excerpts.get(i))}</p></article>`).join('')||empty()}${voices.length>voiceLimit?'<button class="more" onclick="voiceLimit+=6;render()">Thêm phát biểu ↓</button>':''}</section></div></div>`
+}
+function empty(){return '<p>'+(busy&&!items.length?'Đang đồng bộ RSS…':!items.length?'Chưa tải được RSS. Kiểm tra trạng thái nguồn.':page===5?'Chưa có tin đã lưu phù hợp.':'Không có bài phù hợp.')+'</p>'}
+function render(){
+ if(el('reader').open)return
+ menu()
+ const q=fold(el('query').value.trim())
+ const rows=page===5?Object.values(saved).map(a=>a[0]).sort((a,b)=>b.published-a.published):items
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode))
+ const filtered=rows.filter(a=>accepts(a)&&(!page||page===5||(page===6?a.war:a.topic===page))&&(!q||fold(a.title+' '+a.intro+' '+a.source).includes(q)))
+ groups=page===5?filtered.map(a=>({main:a,rows:saved[a.url],sources:new Set(saved[a.url].map(x=>x.source))})):cluster(filtered)
+ if(sort)groups.sort((a,b)=>b.sources.size-a.sources.size)
+ el('view').className=page===6?'wrap war':'wrap'
+ el('view').innerHTML=page===6?war():home()
+}
+el('date').outerHTML='<button id="date" onclick="health()">Đang tải</button>'
+el('query').oninput=()=>{limit=20;render()}
+document.onkeydown=e=>{if(e.key==='/'&&document.activeElement!==el('query')&&!el('reader').open){e.preventDefault();el('query').focus()}}
+function read(i){
+ const a=groups[i].main
+ show(`<div class="bar"><h2>${esc(a.title)}</h2>${mark(i)}</div><p>${esc(a.intro)}</p><div class="meta">${badge(a)} ${a.source} · ${time(a.published)}</div><p>Đây là nội dung minh họa để duyệt giao diện.</p>`)
+}
+function health(){show('<h2>Điểm Tin · HUD 01</h2><p>Bản thử nghiệm ngoại tuyến. Dữ liệu giả lập, không kết nối RSS.</p>')}
+function stats(){
+ const n=groups.length
+ return `<div class="panel stats"><h2>Phân bố tin</h2><div class="statbody"><div class="donut"><b>${n}</b><small>BÀI VIẾT</small></div><div class="legend">${[1,2,3,4].map(t=>`<button onclick="navigate(${t})"><i style="background:${colors[t]}"></i>${topics[t]}<b>${groups.filter(g=>g.main.topic===t).length}</b></button>`).join('')}</div></div></div>`
+}
+const demo=[
+[2,'Mạng vệ tinh thế hệ mới mở rộng kết nối toàn cầu','Các trạm mặt đất bắt đầu thử nghiệm đường truyền tốc độ cao, đưa Internet tới vùng núi và các đảo xa.'],
+[4,'Trợ lý AI có thể phiên dịch trực tiếp trên điện thoại','Mô hình nhỏ hoạt động ngay trên thiết bị, hỗ trợ hội thoại hai chiều khi không có kết nối mạng.'],
+[3,'Khóa truy cập dần thay thế mật khẩu truyền thống','Các nền tảng lớn đang đưa tính năng đăng nhập bằng sinh trắc học đến nhiều người dùng hơn.'],
+[1,'Nga và Ukraine tiếp tục đối thoại về viện trợ nhân đạo','Ukraine cho biết cuộc họp tập trung vào việc hỗ trợ người dân và khôi phục dịch vụ thiết yếu.'],
+[2,'Thử nghiệm pin thể rắn trên xe buýt đô thị','Các nhà nghiên cứu theo dõi độ bền của pin qua nhiều chu kỳ sạc nhanh.'],
+[1,'Các thành phố ven biển cùng lập quỹ chống ngập','Nguồn vốn ưu tiên hệ thống thoát nước và phục hồi rừng ngập mặn.'],
+[1,'Châu Âu đề xuất hỗ trợ các bệnh viện Ukraine','EU cho biết kế hoạch tập trung vào thiết bị y tế và nguồn điện dự phòng.'],
+[4,'Thư viện mở kho dữ liệu tiếng Việt','Các văn bản được phân loại theo thể loại và vùng miền.'],
+[3,'New privacy controls arrive in mobile browsers','A single dashboard shows which sites have recently accessed the microphone.','EN'],
+[1,'UN calls for expanded aid to Ukraine','The UN said humanitarian teams need better access to local communities.','EN'],
+[2,'First coastal stations test satellite broadband','Engineers measure coverage on the island network.','EN'],
+[4,'Smaller AI models learn regional accents','Researchers evaluate speech recognition across several languages.','EN']]
+items=demo.map(([topic,title,intro,lang='VI'],i)=>({topic,title,intro,lang,war:/Ukraine/.test(title),published:Date.now()-(i*13+3)*60000,source:['Khoa học','Tạp chí AI','An toàn số','Quốc tế'][i%4],url:'demo-'+i}))
+mode='all'
+el('date').textContent='●   PROTOTYPE  /  TIN MẪU'
+const tick=()=>el('clock').textContent=new Date().toLocaleTimeString('vi-VN',{hour12:false,timeZone:'Asia/Ho_Chi_Minh'})
+tick();setInterval(tick,1000)
+route()
+</script></html>
+
